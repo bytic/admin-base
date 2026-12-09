@@ -1,12 +1,18 @@
 <?php
 
+use ByTIC\AdminBase\Utility\PackageConfig;
 use ByTIC\Icons\Icons;
 use function Nip\Router\route;
 
-$sections = $this->get('sections') ?? false;
+if (!PackageConfig::headerSections() || !function_exists('mvc_sections') || !function_exists('request')) {
+    return;
+}
+$module = request()->getModuleName();
+$sections = mvc_sections()->visibleIn($module);
 if (!$sections) {
     return;
 }
+$currentSection = mvc_sections()->getCurrent();
 ?>
 
 <ul class="navbar-nav navbar-sections">
@@ -17,7 +23,9 @@ if (!$sections) {
         </a>
         <div class="dropdown-menu dropdown-menu-md-end" aria-labelledby="admin-sections">
             <?php foreach ($sections as $section) { ?>
-                <a class="dropdown-item" target="_blank" rel="noopener"
+                <?php $isCurrent = $section === $currentSection; ?>
+                <a class="dropdown-item<?= $isCurrent ? ' active' : ''; ?>"
+                   <?= $isCurrent ? 'aria-current="page"' : ''; ?> target="_blank" rel="noopener"
                    href="<?= $section->getURL(route(request()->getModuleName())); ?>"
                 >
                     <span class="section-icon"

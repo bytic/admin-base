@@ -8,6 +8,11 @@ return [
 
     'header' => [
         /*
+         * Show a dropdown menu with the available sections in the header.
+         */
+        'sections' => true,
+
+        /*
          * Show the current section (icon + name) in the header navbar-brand.
          */
         'section' => true,
