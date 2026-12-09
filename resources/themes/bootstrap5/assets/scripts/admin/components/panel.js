@@ -136,12 +136,12 @@ function handleResetLocalStorage() {
         var html =
             '<div class="modal fade" data-modal-id="reset-local-storage-confirmation">' +
             '  <div class="modal-dialog"><div class="modal-content">' +
-            '    <div class="modal-header"><h4 class="modal-title"><i class="fa fa-redo m-r-5"></i> Reset Local Storage Confirmation</h4>' +
-            '      <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button></div>' +
-            '    <div class="modal-body"><div class="alert alert-info m-b-0">Would you like to RESET all saved widgets and clear Local Storage?</div></div>' +
+            '    <div class="modal-header"><h4 class="modal-title"><i class="fa fa-redo me-1"></i> Reset Local Storage Confirmation</h4>' +
+            '      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>' +
+            '    <div class="modal-body"><div class="alert alert-info mb-0">Would you like to RESET all saved widgets and clear Local Storage?</div></div>' +
             '    <div class="modal-footer">' +
-            '      <a href="javascript:;" class="btn btn-sm btn-default" data-dismiss="modal"><i class="fa fa-times"></i> No</a>' +
-            '      <a href="javascript:;" class="btn btn-sm btn-inverse" data-click="confirm-reset-local-storage"><i class="fa fa-check"></i> Yes</a>' +
+            '      <a href="javascript:;" class="btn btn-sm btn-secondary" data-bs-dismiss="modal"><i class="fa fa-times"></i> No</a>' +
+            '      <a href="javascript:;" class="btn btn-sm btn-dark" data-click="confirm-reset-local-storage"><i class="fa fa-check"></i> Yes</a>' +
             '    </div>' +
             '  </div></div>' +
             '</div>';

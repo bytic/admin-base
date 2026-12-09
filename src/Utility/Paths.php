@@ -35,6 +35,16 @@ class Paths
      */
     public static function themesBase(): string
     {
-        return dirname(dirname(__DIR__)) . DIRECTORY_SEPARATOR . 'resources' . DIRECTORY_SEPARATOR . 'themes';
+        return static::base() . DIRECTORY_SEPARATOR . 'resources' . DIRECTORY_SEPARATOR . 'themes';
+    }
+
+    public static function base(): string
+    {
+        return dirname(__DIR__, 2);
+    }
+
+    public static function config(string $path = ''): string
+    {
+        return static::base() . DIRECTORY_SEPARATOR . 'config' . $path;
     }
 }
