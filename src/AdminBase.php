@@ -2,13 +2,15 @@
 
 namespace ByTIC\AdminBase;
 
+use ByTIC\AdminBase\Utility\PackageConfig;
+
 /**
  * Class AdminBase
  * @package ByTIC\AdminBase
  */
 class AdminBase
 {
-    protected static $theme = 'bootstrap5';
+    protected static $theme = null;
 
     /**
      * @param null $theme
@@ -18,6 +20,9 @@ class AdminBase
     {
         if ($theme !== null) {
             static::$theme = $theme;
+        }
+        if (static::$theme === null) {
+            static::$theme = PackageConfig::theme();
         }
         return static::$theme;
     }

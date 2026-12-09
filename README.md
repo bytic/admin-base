@@ -56,6 +56,33 @@ composer format:check
 
 These checks also run in GitHub Actions against PHP 8.2 through 8.5.
 
+## Configuration
+
+Register the service provider in your application:
+
+```php
+ByTIC\AdminBase\AdminBaseServiceProvider::class,
+```
+
+Package defaults live in `config/admin-base.php`. Override them in your app's `config/admin-base.php`:
+
+```php
+return [
+    'theme' => 'bootstrap5',
+    'header' => [
+        // Show the current section icon/name in the header brand
+        'section' => true,
+        // Image URL shown as the header navbar-brand instead of the name
+        'logo' => '/images/logo.svg',
+        // Show the current section name as a subtitle under the logo
+        'logo_subheader' => true,
+    ],
+];
+```
+
+Values can be read with `ByTIC\AdminBase\Utility\PackageConfig` (e.g. `PackageConfig::headerLogo()`),
+or overridden per request via `$layout->branding()->withHeaderLogo(...)`.
+
 ## Theme Customization
 
 The modern theme can be customized by overriding SCSS variables in your project:

@@ -15,3 +15,26 @@
     }
   }
 }
+
+#header .navbar-brand-logo {
+  min-width: 0;
+  line-height: 1.1;
+
+  .navbar-brand-img {
+    display: block;
+    height: $header-logo-height;
+    max-width: $header-logo-max-width;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .navbar-brand-subtitle {
+    display: block;
+    max-width: $header-logo-max-width;
+    margin-top: .125rem;
+    font-size: $header-subtitle-font-size;
+    font-weight: $font-weight-semibold;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+  }
+}

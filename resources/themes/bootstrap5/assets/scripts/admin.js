@@ -3,6 +3,7 @@ import * as bootstrap from 'bootstrap';
 
 // Keep legacy jQuery plugins and older scripts working in module builds.
 window.$ = window.jQuery = $;
+window.bootstrap = window.bootstrap || bootstrap;
 
 function registerBootstrapJqueryBridge(name, PluginClass) {
     if (!PluginClass || $.fn[name]) {

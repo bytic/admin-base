@@ -21,7 +21,7 @@ $description = $description ?? null;
     <div class="card-body">
         <div class="row">
             <div class="col">
-                <span class="h2 font-weight-bold mb-0">
+                <span class="h2 fw-bold mb-0">
                     <?= $link ? Anchor::url($link, $value) : $value; ?>
                 </span>
             </div>
@@ -35,9 +35,9 @@ $description = $description ?? null;
         </div>
 
         <?php if ($description) { ?>
-        <p class="mt-3 mb-0 text-muted text-sm">
+        <p class="mt-3 mb-0 text-body-secondary small">
             <?php if ($variation) { ?>
-                <span class="text-success mr-2">
+                <span class="text-success me-2">
                     <i class="fa fa-arrow-up"></i>
                     <?php echo $variation; ?>%
                 </span>

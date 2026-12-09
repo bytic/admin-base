@@ -12,8 +12,8 @@ $expanded = $expanded ?? null;
         ?>
         <li class="nav-item <?php echo $sectionSelected ? ' active' : ''; ?><?php echo $hasSubMenu ? ' dropdown' : ''; ?>">
             <a href="<?php echo isset($item['href']) ? $item['href'] : 'javascript:'; ?>"
-               class="nav-link <?php echo isset($item['class']) ? $item['class'] : ''; ?><?php echo $hasSubMenu ? 'dropdown-toggle' : ''; ?>"
-                <?= $hasSubMenu ? 'role="button" data-bs-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"' : ''; ?>
+               class="nav-link <?php echo isset($item['class']) ? $item['class'] : ''; ?><?php echo $hasSubMenu ? ' dropdown-toggle' : ''; ?>"
+                <?= $hasSubMenu ? 'role="button" data-bs-toggle="dropdown" aria-expanded="false"' : ''; ?>
                 <?= isset($item['attributes']) ? $this->HTML()->attributes($item['attributes']) : ''; ?>
             >
 
@@ -52,8 +52,8 @@ $expanded = $expanded ?? null;
                     ?>
 
                     <?php foreach ($item['submenus'] as $subsection => $sub) { ?>
-                        <li <?php echo $subsection == $selected ? ' class="active"' : ''; ?>>
-                            <a href="<?php echo $sub['href']; ?>"
+                        <li>
+                            <a class="dropdown-item<?php echo $subsection == $selected ? ' active' : ''; ?>" href="<?php echo $sub['href']; ?>"
                                title="<?php echo $sub['name']; ?>"
                                 <?php echo isset($item['attributes']) ? $this->HTML()->attributes($sub['attributes']) : ''; ?>
                             >

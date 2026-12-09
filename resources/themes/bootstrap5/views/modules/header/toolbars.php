@@ -4,8 +4,8 @@ use ByTIC\AdminBase\Screen\Navigation\Dto\HeaderNav;
 
 ?>
 <?= $this->loadIfExists('/modules/header/menu'); ?>
-<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#header-toolbars"
-        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#header-toolbars"
+        aria-controls="header-toolbars" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
 </button>
 

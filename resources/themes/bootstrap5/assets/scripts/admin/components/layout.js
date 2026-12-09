@@ -57,11 +57,20 @@ function handlePageContentView() {
 }
 
 function handleTooltipPopoverActivation() {
-    if (hasJqueryPlugin('tooltip') && $('[data-toggle="tooltip"]').length !== 0) {
-        $('[data-toggle=tooltip]').tooltip();
+    var bs = window.bootstrap;
+    if (bs && bs.Tooltip) {
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            bs.Tooltip.getOrCreateInstance(el);
+        });
+    } else if (hasJqueryPlugin('tooltip')) {
+        $('[data-bs-toggle="tooltip"]').tooltip();
     }
-    if (hasJqueryPlugin('popover') && $('[data-toggle="popover"]').length !== 0) {
-        $('[data-toggle=popover]').popover();
+    if (bs && bs.Popover) {
+        document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (el) {
+            bs.Popover.getOrCreateInstance(el);
+        });
+    } else if (hasJqueryPlugin('popover')) {
+        $('[data-bs-toggle="popover"]').popover();
     }
 }
 
