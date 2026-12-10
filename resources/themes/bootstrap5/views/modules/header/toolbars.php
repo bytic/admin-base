@@ -11,7 +11,6 @@ use ByTIC\AdminBase\Screen\Navigation\Dto\HeaderNav;
 <!-- begin header-nav -->
 <div class="collapse navbar-collapse" id="header-toolbars">
     <?= $this->loadIfExists('/modules/header/menu'); ?>
-    <?= $this->load('/modules/header/section'); ?>
 
     <?php
     /** @var HeaderNav $headerNav */

@@ -1,6 +1,5 @@
 <?php
 
-use ByTIC\Icons\Icons;
 use function Nip\Router\route;
 
 $sections = $this->get('sections') ?? false;
@@ -9,11 +8,11 @@ if (!$sections) {
 }
 ?>
 
-<ul class="navbar-nav navbar-sections">
+<ul class="navbar-nav navbar-sections flex-row">
     <li class="nav-item dropdown">
         <a class="nav-link dropdown-toggle me-md-2 px-2" href="#" id="admin-sections" role="button"
            data-bs-toggle="dropdown" aria-expanded="false" aria-label="Sections">
-            <?= Icons::chevronCircleDown(); ?>
+            <i class="fas fa-grip-vertical"></i>
         </a>
         <div class="dropdown-menu dropdown-menu-md-end" aria-labelledby="admin-sections">
             <?php foreach ($sections as $section) { ?>
