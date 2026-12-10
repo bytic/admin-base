@@ -4,9 +4,18 @@
   > li > a {
     line-height: 45px;
     padding: 0 10px;
+    color: $dark;
+    font-weight: $font-weight-semibold;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
+      color: theme-color('primary');
       background-color: color.adjust(theme-color('primary'), $lightness: 35%);
+    }
+
+    &.active,
+    &[aria-current='page'] {
+      color: theme-color('primary');
     }
   }
 }
