@@ -3,7 +3,6 @@
 use ByTIC\AdminBase\Screen\Navigation\Dto\HeaderNav;
 
 ?>
-<?= $this->loadIfExists('/modules/header/menu'); ?>
 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#header-toolbars"
         aria-controls="header-toolbars" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
@@ -11,6 +10,9 @@ use ByTIC\AdminBase\Screen\Navigation\Dto\HeaderNav;
 
 <!-- begin header-nav -->
 <div class="collapse navbar-collapse" id="header-toolbars">
+    <?= $this->loadIfExists('/modules/header/menu'); ?>
+    <?= $this->load('/modules/header/section'); ?>
+
     <?php
     /** @var HeaderNav $headerNav */
     $headerNav = $this->_adminBaseHeaderNav;
