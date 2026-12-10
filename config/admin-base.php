@@ -8,6 +8,11 @@ return [
 
     'header' => [
         /*
+         * Add section links to the Bootstrap 5 header toolbar, highlighting the current section.
+         */
+        'sections_menu' => false,
+
+        /*
          * Show the current section (icon + name) in the header navbar-brand.
          */
         'section' => true,

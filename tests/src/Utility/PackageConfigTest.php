@@ -11,6 +11,7 @@ class PackageConfigTest extends AbstractTest
     {
         self::assertSame('bootstrap5', PackageConfig::theme());
         self::assertTrue(PackageConfig::headerSection());
+        self::assertFalse(PackageConfig::headerSectionsMenu());
         self::assertNull(PackageConfig::headerLogo());
         self::assertTrue(PackageConfig::headerLogoSubheader());
         self::assertSame('fallback', PackageConfig::value('header.missing', 'fallback'));

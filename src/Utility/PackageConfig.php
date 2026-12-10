@@ -9,6 +9,7 @@ use ByTIC\AdminBase\AdminBaseServiceProvider;
 class PackageConfig extends \ByTIC\PackageBase\Utility\PackageConfig
 {
     public const HEADER_SECTION = 'section';
+    public const HEADER_SECTIONS_MENU = 'sections_menu';
     public const HEADER_LOGO = 'logo';
     public const HEADER_LOGO_SUBHEADER = 'logo_subheader';
 
@@ -37,6 +38,11 @@ class PackageConfig extends \ByTIC\PackageBase\Utility\PackageConfig
     public static function headerSection(): bool
     {
         return (bool) static::value('header.' . self::HEADER_SECTION, true);
+    }
+
+    public static function headerSectionsMenu(): bool
+    {
+        return (bool) static::value('header.' . self::HEADER_SECTIONS_MENU, false);
     }
 
     public static function headerLogo(): ?string
