@@ -35,8 +35,6 @@ $escape = static fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES);
             </a>
         <?php endif; ?>
 
-        <?= $this->load('/modules/header/section'); ?>
-
         <button type="button" class="navbar-toggler ms-auto" data-click="sidebar-toggled"
                 aria-controls="sidebar" aria-label="Toggle sidebar">
             <span class="navbar-toggler-icon"></span>
