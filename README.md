@@ -70,6 +70,8 @@ Package defaults live in `config/admin-base.php`. Override them in your app's `c
 return [
     'theme' => 'bootstrap5',
     'header' => [
+        // Add section links inside the collapsible Bootstrap 5 header toolbar
+        'sections_menu' => true,
         // Show the current section icon/name in the header brand
         'section' => true,
         // Image URL shown as the header navbar-brand instead of the name
@@ -82,6 +84,11 @@ return [
 
 Values can be read with `ByTIC\AdminBase\Utility\PackageConfig` (e.g. `PackageConfig::headerLogo()`),
 or overridden per request via `$layout->branding()->withHeaderLogo(...)`.
+
+`header.sections_menu` is opt-in (defaults to `false`) and lists sections visible in
+the current module, marking the current section as active. It is independent of
+`header.section`, which controls the section icon/name in the header brand.
+The existing section dropdown beside the brand is unchanged.
 
 ## Theme Customization
 

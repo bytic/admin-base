@@ -8,9 +8,9 @@ return [
 
     'header' => [
         /*
-         * Show a dropdown menu with the available sections in the header.
+         * Add section links to the Bootstrap 5 header toolbar, highlighting the current section.
          */
-        'sections' => true,
+        'sections_menu' => false,
 
         /*
          * Show the current section (icon + name) in the header navbar-brand.
