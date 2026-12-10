@@ -88,7 +88,8 @@ or overridden per request via `$layout->branding()->withHeaderLogo(...)`.
 `header.sections_menu` is opt-in (defaults to `false`) and lists sections visible in
 the current module, marking the current section as active. It is independent of
 `header.section`, which controls the section icon/name in the header brand.
-The existing section dropdown beside the brand is unchanged.
+The links are available as the `sections` action group on the header navigation,
+and the existing section dropdown beside the brand is unchanged.
 
 ## Theme Customization
 

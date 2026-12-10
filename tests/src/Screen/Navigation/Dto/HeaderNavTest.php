@@ -29,4 +29,52 @@ class HeaderNavTest extends AbstractTest
         self::assertInstanceOf(LinkAction::class, $action);
         self::assertSame($testAction, $action);
     }
+
+    public function testSectionsMenuIsAvailableAsAnActionGroup(): void
+    {
+        $first = $this->section('Events', 'events');
+        $second = $this->section('Reports', 'reports');
+        $headerNav = new HeaderNav();
+        $headerNav->addSectionsMenu([$first, $second], $second, '/admin');
+
+        $actions = $headerNav->actionsGroup(HeaderNav::GROUP_SECTIONS)->actions();
+        self::assertCount(2, $actions);
+        $firstAction = $actions->get('section-0');
+        $secondAction = $actions->get('section-1');
+        self::assertSame('Events', $firstAction->getLabel());
+        self::assertSame('/admin/events', $firstAction->getUrl());
+        self::assertFalse($firstAction->isSelected());
+        self::assertTrue($secondAction->isSelected());
+        self::assertTrue($secondAction->hasHtmlClass('active'));
+        self::assertTrue($secondAction->hasHtmlClass('nav-link'));
+        self::assertSame('page', $secondAction->getHtmlAttribute('aria-current'));
+        self::assertStringContainsString('section-icon', $secondAction->getIcon());
+        self::assertStringContainsString('background-color:#123456', $secondAction->getIcon());
+    }
+
+    private function section(string $name, string $path): object
+    {
+        return new class ($name, $path) {
+            public string $color = '#123456';
+
+            public function __construct(private string $name, private string $path)
+            {
+            }
+
+            public function getName(): string
+            {
+                return $this->name;
+            }
+
+            public function getURL(string $base): string
+            {
+                return $base . '/' . $this->path;
+            }
+
+            public function printIcon(): string
+            {
+                return '<i></i>';
+            }
+        };
+    }
 }
