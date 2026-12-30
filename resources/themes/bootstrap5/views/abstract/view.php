@@ -43,7 +43,9 @@ $delete = $delete ?? true;
             </div>
         <?php } ?>
 
-        <?= $this->renderTabControls(); ?>
-        <?= $this->renderTabContents(); ?>
+        <?php // The application can register these two functions to show tabs ?>
+        <?php foreach (['renderTabControls', 'renderTabContents'] as $tabFunction) { ?>
+            <?= $this->engine->doesFunctionExist($tabFunction) ? $this->{$tabFunction}() : ''; ?>
+        <?php } ?>
     </div>
 </div>

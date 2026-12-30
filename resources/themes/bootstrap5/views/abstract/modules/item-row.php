@@ -7,5 +7,9 @@ $item = $item ?? null;
             <?= $item->name; ?>
         </a>
     </td>
-    <?= $this->load("/models/modules/item-row/delete", ["item" => $item]); ?>
+    <?= $this->loadWithFallback(
+        "/models/modules/item-row/delete",
+        "/abstract/modules/item-row/delete",
+        ["item" => $item]
+    ); ?>
 </tr>

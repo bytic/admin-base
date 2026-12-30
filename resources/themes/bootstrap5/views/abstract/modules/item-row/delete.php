@@ -2,7 +2,7 @@
 
 use ByTIC\Icons\Icons;
 
-if (!$url) {
+if (empty($url)) {
     $url = $item->getDeleteURL();
 }
 ?>

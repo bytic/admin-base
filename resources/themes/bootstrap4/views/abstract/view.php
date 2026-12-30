@@ -42,7 +42,9 @@
             </div>
         <?php } ?>
 
-        <?php echo $this->renderTabControls(); ?>
-        <?php echo $this->renderTabContents(); ?>
+        <?php // The application can register these two functions to show tabs ?>
+        <?php foreach (['renderTabControls', 'renderTabContents'] as $tabFunction) { ?>
+            <?php echo $this->engine->doesFunctionExist($tabFunction) ? $this->{$tabFunction}() : ''; ?>
+        <?php } ?>
     </div>
 </div>
