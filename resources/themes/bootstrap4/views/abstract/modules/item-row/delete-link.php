@@ -1,5 +1,5 @@
 <?php
-if (!$url) {
+if (empty($url)) {
     $url = $item->getDeleteURL();
 }
 ?>
